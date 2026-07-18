@@ -94,11 +94,29 @@ const CartItem = mongoose.model('CartItem', cartItemSchema);
 const Order = mongoose.model('Order', orderSchema);
 
 // Email transporter setup (for OTP and password reset)
-const transporter = nodemailer.createTransport({
+const emailTransportOptions = process.env.SMTP_HOST ? {
+    host: process.env.SMTP_HOST,
+    port: Number(process.env.SMTP_PORT) || 587,
+    secure: process.env.SMTP_SECURE === 'true',
+    auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS
+    }
+} : {
     service: 'gmail',
     auth: {
         user: process.env.EMAIL_USER,
         pass: process.env.EMAIL_PASS
+    }
+};
+
+const transporter = nodemailer.createTransport(emailTransportOptions);
+
+transporter.verify((error, success) => {
+    if (error) {
+        console.error('Email transporter verification failed:', error);
+    } else {
+        console.log('Email transporter is ready');
     }
 });
 

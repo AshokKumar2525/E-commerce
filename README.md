@@ -69,16 +69,49 @@ Friends-Cart/
 ### Installation
 1. Clone the repository
    ```bash
-   https://github.com/skmsajid/E-commerce.git
-Navigate to the project folder
+   git clone https://github.com/AshokKumar2525/E-commerce.git
+   ```
+2. Navigate to the project folder
+   ```bash
+   cd friends-cart
+   ```
+3. Install dependencies
+   ```bash
+   npm install
+   ```
+4. Create a `.env` file with the required values
+   ```env
+   MONGODB_URI=your-mongodb-uri
+   SESSION_SECRET=your-session-secret
+   EMAIL_USER=your-email@gmail.com
+   EMAIL_PASS=your-email-password-or-app-password
+   ```
+   If you are using Gmail, use an app password rather than your normal Gmail password.
 
-cd friends-cart
-Install dependencies
+5. Start the server
+   ```bash
+   npm start
+   ```
 
-npm install
-Start the server
+### Email configuration
+The application supports both Gmail and generic SMTP settings.
 
-npm start
+- For Gmail, set:
+  ```env
+  EMAIL_USER=your-email@gmail.com
+  EMAIL_PASS=your-gmail-app-password
+  ```
+- For generic SMTP, set:
+  ```env
+  SMTP_HOST=smtp.example.com
+  SMTP_PORT=587
+  SMTP_SECURE=false
+  SMTP_USER=your-smtp-user
+  SMTP_PASS=your-smtp-password
+  ```
+
+> If you are using Gmail, make sure the account is configured with an app password and SMTP access is enabled.
+
 🎯 Project Purpose
 This project was built to strengthen full-stack development skills by implementing real-world e-commerce features such as authentication, cart logic, coupon validation, and user-generated reviews.
 
